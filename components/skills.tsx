@@ -20,7 +20,7 @@ export function Skills() {
       id="skills"
       eyebrow="Capabilities"
       title="Skills"
-      description="Organised by domain rather than invented proficiency scores. Edit data/skills.ts to update."
+      description="The tools I use to design, build and ship software — from application code and APIs to AWS infrastructure and modern web interfaces."
     >
       <div className="mb-8 flex flex-wrap gap-2">
         <button

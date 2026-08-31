@@ -9,7 +9,7 @@ export function Experience() {
       id="experience"
       eyebrow="Practice"
       title="Professional Experience"
-      description="These entries describe technical practice areas, not employment. Replace them in data/experience.ts when you have roles to list. No employers have been invented."
+      description="I build software across the stack and on AWS — from application architecture and APIs to cloud services and shipped projects. The areas below summarise that work."
     >
       <ol className="relative space-y-0 border-l border-border ml-3">
         {experience.map((item, index) => (

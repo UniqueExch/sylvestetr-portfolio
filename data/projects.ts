@@ -1,3 +1,9 @@
+export type ProjectFlowStep = {
+  number: string;
+  title: string;
+  description: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -15,38 +21,113 @@ export type Project = {
   isPlaceholder: boolean;
   isConcept: boolean;
   results?: string[];
+  flow?: ProjectFlowStep[];
+  surfaces?: string[];
+  apiCapabilities?: string[];
+  apiIntro?: string;
+  security?: string[];
+  notes?: string[];
 };
 
 export const projects: Project[] = [
   {
-    slug: "early-dementia-detection",
-    name: "Early Dementia Detection Using Machine Learning",
+    slug: "lockflow",
+    name: "LOCKFLOW",
     shortDescription:
-      "A machine-learning research project investigating structured clinical and speech features for early dementia detection.",
+      "A full-stack smart parcel locker platform for sending, receiving, tracking and returning parcels through a secure locker network.",
     overview:
-      "A research-oriented machine learning project exploring whether structured clinical and speech-related features can support earlier identification of dementia-related patterns.",
+      "LOCKFLOW is a locker-native delivery product: book a compartment, drop a parcel, notify the recipient, then collect with a QR code or PIN. The public site covers the customer loop plus business, developer, security, pricing, tracking, returns, and role-specific areas for customers, couriers, hosts and admins.\n\nThe live deployment is labelled Demo mode. Homepage figures such as city locker count and uptime are product UI, not independently verified operational metrics.",
     problem:
-      "Early signs of dementia can be subtle. The work investigates how structured features from clinical and speech data might help distinguish relevant patterns using standard ML methods.",
+      "Last-metre delivery fails when nobody is at the door. Missed knocks create failed drops, extra van miles, and work for staff in apartments, campuses, hospitals and retail. Parcels need a secure place that is available outside a doorbell window.",
     solution:
-      "Feature preparation, classification models with scikit-learn, and evaluation focused on whether the selected features carry useful signal — not on unverified clinical claims.",
+      "A shared locker network people already pass through. Users reserve a size (XS–XL), receive a short-lived QR or access code, drop the parcel, and the recipient is notified automatically. Collection uses the same QR/PIN model. Returns, tracking, courier drop-off, host locations and a merchant-style API sit around that core loop so the product can serve people, businesses and operators from one system.",
     architecture:
-      "Offline Python pipeline: data preparation with Pandas, feature engineering, scikit-learn estimators, and model evaluation. [ADD INFORMATION] if you want to document a specific dataset or notebook layout.",
+      "Next.js App Router (TypeScript/React) on Vercel, with Prisma against PostgreSQL. Domain models cover users and roles (customer, business, admin, courier, host), lockers and compartments, bookings, parcels and tracking events, payments, access codes, QR tokens, notifications, locker telemetry (heartbeat, door, tamper, temperature, network) and maintenance tickets.\n\nIntended hardware path, as described on the security page: an authorised access event is approved by the backend, forwarded through an IoT gateway, and acknowledged by the locker controller. Hardware commands stay server-side. A Leaflet map is used for locker discovery. Auth is NextAuth; forms use React Hook Form and Zod. The developers surface documents a merchant API shape: Merchant → LOCKFLOW API → locker network → customer, including POST /v1/deliveries.",
     features: [
-      "Structured feature preparation",
-      "Classification experiments",
-      "Model evaluation",
-      "Analysis of clinical and speech-related signals",
+      "Find a locker and send, receive or return a parcel",
+      "Book → drop → notify → collect with QR or PIN",
+      "Live locker twin: session, QR, connectivity, tamper and sensor state",
+      "Tracking and returns / reverse logistics",
+      "Customer, courier, host, business and admin surfaces",
+      "Developer API docs: create delivery, reserve locker, availability, access codes, open locker, track, returns, status, history",
+      "Security model: unique compartments, short-lived tokens, audit logs, device auth, tamper monitoring",
+      "Pricing, business and host-a-locker product pages",
     ],
     challenges: [
-      "Working with mixed clinical and speech-derived features",
-      "Keeping evaluation honest and avoiding overstated medical conclusions",
+      "Modelling lockers, compartments and parcel state so drop, transit, collect and return stay consistent",
+      "Short-lived QR/PIN access without leaving compartments open in software",
+      "Representing IoT telemetry (heartbeat, door, temperature, tamper) in a twin while the public site is still a demo",
+      "Serving several roles from one codebase without mixing customer, courier, host and admin concerns",
     ],
-    technologies: ["Python", "Pandas", "Scikit-learn", "Machine Learning", "Data Analysis"],
-    tags: ["Machine Learning", "Python", "Data"],
-    githubUrl: undefined,
-    liveUrl: undefined,
-    isPlaceholder: true,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Prisma",
+      "PostgreSQL",
+      "NextAuth",
+      "Zod",
+      "React Hook Form",
+      "Leaflet",
+      "QR codes",
+      "Tailwind CSS",
+      "Vercel",
+    ],
+    tags: ["Web", "Next.js", "Product"],
+    githubUrl: "https://github.com/UniqueExch/Lockflow",
+    liveUrl: "https://lockflow.vercel.app/",
+    isPlaceholder: false,
     isConcept: false,
+    flow: [
+      {
+        number: "01",
+        title: "Book",
+        description: "Choose a locker and parcel size.",
+      },
+      {
+        number: "02",
+        title: "Drop",
+        description: "Receive a secure QR or access code and place the parcel inside.",
+      },
+      {
+        number: "03",
+        title: "Notify",
+        description: "The recipient is notified automatically after drop-off.",
+      },
+      {
+        number: "04",
+        title: "Collect",
+        description: "The recipient scans the QR code or enters the PIN.",
+      },
+    ],
+    surfaces: [
+      "Public: home, how it works, lockers, send, receive, scan, tracking, returns, pricing, business, developers, security",
+      "Signed-in: login, customer dashboard",
+      "Operations: courier, host, admin",
+    ],
+    apiIntro:
+      "Merchant → LOCKFLOW API → locker network → customer. Documented capabilities:",
+    apiCapabilities: [
+      "Create delivery",
+      "Reserve locker",
+      "Get locker availability",
+      "Generate access code",
+      "Open locker",
+      "Track parcel",
+      "Create return",
+      "Get locker status",
+      "Get transaction history",
+    ],
+    security: [
+      "Locker stays locked until the backend approves an access event",
+      "Unique compartment access and short-lived tokens",
+      "QR authentication and encrypted communication",
+      "Device authentication, tamper monitoring, audit logs, role-based access",
+      "Hardware commands remain server-side",
+    ],
+    notes: [
+      "The live site is explicitly Demo mode. Pricing is described as placeholder commercial packaging that can change without touching the booking engine.",
+    ],
   },
   {
     slug: "cloud-data-analytics-platform",
@@ -148,7 +229,7 @@ export function getProjectSlugs() {
 
 export const projectFilters = [
   "All",
-  "Machine Learning",
+  "Data",
   "Cloud",
   "Python",
   "Web",

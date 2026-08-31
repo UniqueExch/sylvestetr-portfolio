@@ -2,6 +2,7 @@ import { PlaceholderLabel } from "@/components/placeholder-label";
 import { Badge } from "@/components/ui/badge";
 import { buttonLinkClass } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { siteConfig } from "@/data/site";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { GitHubIcon } from "@/components/icons";
@@ -10,6 +11,8 @@ import Link from "next/link";
 import { ProjectVisual } from "@/components/project-visual";
 
 export function ProjectCard({ project }: { project: Project }) {
+  const githubHref = project.githubUrl ?? siteConfig.githubUrl;
+
   return (
     <Card className="flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:border-accent/35">
       <ProjectVisual slug={project.slug} name={project.name} />
@@ -32,18 +35,15 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          {project.githubUrl ? (
-            <a href={project.githubUrl} className={buttonLinkClass("secondary")} rel="noreferrer">
-              <GitHubIcon className="size-4" />
-              GitHub
-            </a>
-          ) : (
-            <span className={cn(buttonLinkClass("secondary"), "cursor-not-allowed opacity-55")}>
-              <GitHubIcon className="size-4" />
-              GitHub
-              <PlaceholderLabel />
-            </span>
-          )}
+          <a
+            href={githubHref}
+            className={buttonLinkClass("secondary")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHubIcon className="size-4" />
+            GitHub
+          </a>
           {project.liveUrl ? (
             <a href={project.liveUrl} className={buttonLinkClass("secondary")} rel="noreferrer">
               <Globe className="size-4" aria-hidden />

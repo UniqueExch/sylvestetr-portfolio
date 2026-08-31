@@ -1,5 +1,5 @@
 const palettes: Record<string, [string, string]> = {
-  "early-dementia-detection": ["#0e7490", "#312e81"],
+  lockflow: ["#0f172a", "#0e7490"],
   "cloud-data-analytics-platform": ["#1d4ed8", "#0f766e"],
   "crypto-arbitrage-system": ["#6d28d9", "#164e63"],
   "food-waste-marketplace": ["#365314", "#115e59"],
@@ -25,7 +25,7 @@ export function ProjectVisual({ slug, name }: { slug: string; name: string }) {
         <circle cx="320" cy="48" r="6" fill="white" />
       </svg>
       <span className="absolute right-3 bottom-3 font-mono text-[10px] tracking-wider text-white/80 uppercase">
-        Replaceable visual
+        {slug === "lockflow" ? "LOCKFLOW" : "Replaceable visual"}
       </span>
     </div>
   );

@@ -1,6 +1,6 @@
 # Sylvester Onuorah — Portfolio
 
-Personal site for Sylvester Onuorah: software developer with a focus on cloud, data, and machine learning.
+Personal site for Sylvester Onuorah: software developer with a focus on cloud, data, and application development.
 
 ## Tech stack
 

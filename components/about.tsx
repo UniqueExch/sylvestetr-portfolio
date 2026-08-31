@@ -1,8 +1,8 @@
-import { PlaceholderLabel } from "@/components/placeholder-label";
 import { Reveal } from "@/components/reveal";
 import { Card } from "@/components/ui/card";
 import { Section } from "@/components/ui/section";
 import { siteConfig } from "@/data/site";
+import { Fingerprint } from "lucide-react";
 
 const rows = [
   { label: "Profile", value: siteConfig.profile.role },
@@ -18,9 +18,6 @@ export function About() {
         <Reveal>
           <div className="max-w-xl space-y-4 text-[15px] leading-7 text-muted">
             <p className="text-foreground">{siteConfig.about}</p>
-            <p>
-              Current focus: {siteConfig.aboutFocus} Goal: {siteConfig.goal}
-            </p>
           </div>
         </Reveal>
         <Reveal delay={0.08}>
@@ -29,7 +26,12 @@ export function About() {
               <p className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
                 Technical profile
               </p>
-              <PlaceholderLabel>Editable</PlaceholderLabel>
+              <span
+                className="inline-flex size-9 items-center justify-center rounded-full border border-accent/25 bg-accent/10 text-accent shadow-[0_0_20px_-8px_var(--accent)]"
+                aria-hidden
+              >
+                <Fingerprint className="size-4" strokeWidth={1.75} />
+              </span>
             </div>
             <dl className="space-y-4">
               {rows.map((row) => (

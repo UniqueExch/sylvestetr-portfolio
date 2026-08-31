@@ -5,6 +5,7 @@ import { buttonLinkClass } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { getProject, getProjectSlugs } from "@/data/projects";
+import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 import { GitHubIcon } from "@/components/icons";
 import { ArrowLeft, Globe } from "lucide-react";
@@ -41,6 +42,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const project = getProject(slug);
   if (!project) notFound();
 
+  const githubHref = project.githubUrl ?? siteConfig.githubUrl;
+
   const sections = [
     { title: "Overview", body: project.overview },
     { title: "Problem", body: project.problem },
@@ -70,20 +73,22 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         </h1>
         <p className="mt-4 text-muted">{project.shortDescription}</p>
         <div className="mt-6 flex flex-wrap gap-2">
-          {project.githubUrl ? (
-            <a href={project.githubUrl} className={buttonLinkClass("secondary")} rel="noreferrer">
-              <GitHubIcon className="size-4" />
-              GitHub
-            </a>
-          ) : (
-            <span className={cn(buttonLinkClass("secondary"), "cursor-not-allowed opacity-55")}>
-              <GitHubIcon className="size-4" />
-              GitHub
-              <PlaceholderLabel />
-            </span>
-          )}
+          <a
+            href={githubHref}
+            className={buttonLinkClass("secondary")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GitHubIcon className="size-4" />
+            GitHub
+          </a>
           {project.liveUrl ? (
-            <a href={project.liveUrl} className={buttonLinkClass("secondary")} rel="noreferrer">
+            <a
+              href={project.liveUrl}
+              className={buttonLinkClass("secondary")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Globe className="size-4" />
               Live demo
             </a>
@@ -100,9 +105,60 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         {sections.map((section) => (
           <Card key={section.title} className="p-6">
             <h2 className="text-lg font-medium">{section.title}</h2>
-            <p className="mt-2 text-sm leading-7 text-muted">{section.body}</p>
+            <div className="mt-2 space-y-3 text-sm leading-7 text-muted">
+              {section.body.split("\n\n").map((paragraph) => (
+                <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+              ))}
+            </div>
           </Card>
         ))}
+        {project.flow && project.flow.length > 0 ? (
+          <Card className="p-6">
+            <h2 className="text-lg font-medium">How it works</h2>
+            <ol className="mt-4 grid gap-4 sm:grid-cols-2">
+              {project.flow.map((step) => (
+                <li key={step.number} className="rounded-xl border border-border p-4">
+                  <p className="font-mono text-[11px] tracking-wider text-accent">{step.number}</p>
+                  <h3 className="mt-2 font-medium">{step.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-muted">{step.description}</p>
+                </li>
+              ))}
+            </ol>
+          </Card>
+        ) : null}
+        {project.surfaces && project.surfaces.length > 0 ? (
+          <Card className="p-6">
+            <h2 className="text-lg font-medium">Product surfaces</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+              {project.surfaces.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
+        {project.apiCapabilities && project.apiCapabilities.length > 0 ? (
+          <Card className="p-6">
+            <h2 className="text-lg font-medium">API</h2>
+            {project.apiIntro ? (
+              <p className="mt-2 text-sm leading-7 text-muted">{project.apiIntro}</p>
+            ) : null}
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+              {project.apiCapabilities.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
+        {project.security && project.security.length > 0 ? (
+          <Card className="p-6">
+            <h2 className="text-lg font-medium">Security</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+              {project.security.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
         <Card className="p-6">
           <h2 className="text-lg font-medium">Technologies</h2>
           <div className="mt-3 flex flex-wrap gap-2">
@@ -127,6 +183,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             ))}
           </ul>
         </Card>
+        {project.notes && project.notes.length > 0 ? (
+          <Card className="p-6">
+            <h2 className="text-lg font-medium">Notes</h2>
+            <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+              {project.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </Card>
+        ) : null}
         {project.results && project.results.length > 0 ? (
           <Card className="p-6">
             <h2 className="text-lg font-medium">Results</h2>

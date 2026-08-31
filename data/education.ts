@@ -16,7 +16,7 @@ export const education: EducationItem[] = [
       "Data processing",
       "Analytics",
       "Cloud-oriented data work",
-      "Machine learning methods",
+      "Data systems",
     ],
   },
   {

@@ -42,9 +42,6 @@ export function Hero() {
               Download CV
             </a>
           </div>
-          <p className="mt-3 max-w-md text-xs text-muted">
-            CV file: place your PDF at <code className="font-mono">public/Sylvester-Onuorah-CV.pdf</code>.
-          </p>
         </motion.div>
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 24 }}

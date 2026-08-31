@@ -8,7 +8,7 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "programming",
     label: "Programming",
-    items: ["Python", "JavaScript", "TypeScript", "SQL", "HTML", "CSS"],
+    items: ["Python", "JavaScript", "TypeScript", "SQL", "Postgres", "HTML", "CSS"],
   },
   {
     id: "cloud",
@@ -26,32 +26,6 @@ export const skillCategories: SkillCategory[] = [
       "Git",
       "GitHub",
       "Docker",
-    ],
-  },
-  {
-    id: "data",
-    label: "Data & Analytics",
-    items: [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "Matplotlib",
-      "BigQuery",
-      "SQL",
-      "Data Visualization",
-      "Data Processing",
-    ],
-  },
-  {
-    id: "ml",
-    label: "Machine Learning & AI",
-    items: [
-      "Scikit-learn",
-      "Machine Learning",
-      "Feature Engineering",
-      "Model Evaluation",
-      "Classification",
-      "Predictive Analytics",
     ],
   },
   {

@@ -2,89 +2,97 @@
 
 import { motion, useReducedMotion } from "motion/react";
 
+const domains = [
+  { label: "Software", x: "50%", y: "11%" },
+  { label: "Cloud", x: "89%", y: "50%" },
+  { label: "Full Stack", x: "50%", y: "89%" },
+  { label: "AWS", x: "11%", y: "50%" },
+];
+
 export function HeroVisual() {
   const reduce = useReducedMotion();
 
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-border bg-surface p-5 shadow-[0_24px_80px_-40px_rgba(0,0,0,0.7)] sm:p-6">
-      <div className="mb-4 flex items-center justify-between font-mono text-[11px] text-muted">
-        <span>profile.ts</span>
-        <span className="flex gap-1.5" aria-hidden>
-          <span className="size-2 rounded-full bg-zinc-500/50" />
-          <span className="size-2 rounded-full bg-zinc-500/50" />
-          <span className="size-2 rounded-full bg-accent/70" />
-        </span>
-      </div>
-      <pre className="overflow-x-auto font-mono text-[12px] leading-6 text-pretty sm:text-[13px]">
-        <code>
-          <span className="text-muted">const</span>{" "}
-          <span className="text-accent">developer</span>
-          <span className="text-muted"> = {"{"}</span>
-          {"\n"}
-          {"  "}name: <span className="text-foreground">&quot;Sylvester Onuorah&quot;</span>,
-          {"\n"}
-          {"  "}focus: [
-          <span className="text-accent">
-            &quot;Software&quot;, &quot;Cloud&quot;, &quot;Data&quot;, &quot;AI&quot;
-          </span>
-          ]
-          {"\n"}
-          <span className="text-muted">{"}"}</span>
-        </code>
-      </pre>
+    <div
+      className="relative aspect-square w-full overflow-hidden rounded-3xl border border-border bg-surface shadow-[0_24px_80px_-40px_rgba(0,0,0,0.7)]"
+      role="img"
+      aria-label="Visual map of software, cloud, full stack and AWS"
+    >
+      <div
+        className="absolute inset-0 opacity-40"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle at 1px 1px, var(--grid) 1px, transparent 0)",
+          backgroundSize: "22px 22px",
+        }}
+        aria-hidden
+      />
+      <div
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--accent)_18%,transparent)_0%,transparent_62%)]"
+        aria-hidden
+      />
+
+      <div className="absolute inset-[12%] rounded-full border border-border/80" aria-hidden />
+      <div className="absolute inset-[22%] rounded-full border border-accent/20" aria-hidden />
+      <div className="absolute inset-[34%] rounded-full border border-border" aria-hidden />
+
+      {!reduce ? (
+        <motion.div
+          className="absolute inset-[12%] rounded-full"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
+          aria-hidden
+        >
+          <span className="absolute top-0 left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_12px_var(--accent)]" />
+          <span className="absolute bottom-8 left-[12%] size-1 rounded-full bg-accent/70" />
+        </motion.div>
+      ) : null}
+
+      {!reduce ? (
+        <motion.div
+          className="absolute inset-[22%] rounded-full"
+          animate={{ rotate: -360 }}
+          transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+          aria-hidden
+        >
+          <span className="absolute right-[18%] bottom-[10%] size-1.5 rounded-full bg-accent-strong/80" />
+        </motion.div>
+      ) : null}
 
       <svg
-        className="mt-6 h-36 w-full"
-        viewBox="0 0 420 140"
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 400 400"
         fill="none"
-        role="img"
-        aria-label="Abstract network of software, cloud, data and AI nodes"
+        aria-hidden
       >
-        <title>Technical focus network</title>
         <path
-          d="M40 90 C 90 20, 150 20, 210 70 S 330 130, 380 50"
-          stroke="currentColor"
-          className="text-border"
-          strokeWidth="1.2"
-        />
-        <path
-          d="M50 40 C 140 80, 220 10, 370 100"
-          stroke="currentColor"
-          className="text-accent/30"
+          d="M200 48 L352 200 L200 352 L48 200 Z"
+          className="stroke-border"
           strokeWidth="1"
         />
-        {[
-          { x: 48, y: 88, label: "SW" },
-          { x: 140, y: 36, label: "AWS" },
-          { x: 210, y: 72, label: "DATA" },
-          { x: 300, y: 110, label: "ML" },
-          { x: 372, y: 48, label: "AI" },
-        ].map((node) => (
-          <g key={node.label}>
-            <circle cx={node.x} cy={node.y} r="16" className="fill-surface-elevated stroke-border" strokeWidth="1" />
-            <text
-              x={node.x}
-              y={node.y + 3}
-              textAnchor="middle"
-              className="fill-muted"
-              fontSize="8"
-              fontFamily="ui-monospace, monospace"
-            >
-              {node.label}
-            </text>
-          </g>
-        ))}
-        {!reduce ? (
-          <motion.circle
-            r="3.5"
-            className="fill-accent"
-            initial={{ offsetDistance: "0%" }}
-            animate={{ offsetDistance: "100%" }}
-            transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-            style={{ offsetPath: "path('M40 90 C 90 20, 150 20, 210 70 S 330 130, 380 50')" }}
-          />
-        ) : null}
+        <path
+          d="M200 48 L200 352 M48 200 L352 200"
+          className="stroke-accent/20"
+          strokeWidth="1"
+        />
       </svg>
+
+      {domains.map((domain) => (
+        <span
+          key={domain.label}
+          className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-border bg-surface-elevated/90 px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] text-foreground uppercase shadow-sm backdrop-blur-sm whitespace-nowrap"
+          style={{ left: domain.x, top: domain.y }}
+        >
+          {domain.label}
+        </span>
+      ))}
+
+      <div className="absolute top-1/2 left-1/2 flex size-[7.5rem] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-accent/35 bg-background/80 shadow-[0_0_40px_-12px_var(--accent)] backdrop-blur-md sm:size-32">
+        <span className="font-mono text-[10px] tracking-[0.28em] text-accent uppercase">
+          Profile
+        </span>
+        <span className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">SO</span>
+      </div>
     </div>
   );
 }

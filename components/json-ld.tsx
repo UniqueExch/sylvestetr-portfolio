@@ -22,7 +22,9 @@ export function JsonLd() {
       "Cloud Computing",
       "AWS",
       "Python",
-      "Machine Learning",
+      "TypeScript",
+      "Next.js",
+      "Postgres",
       "Data Engineering",
     ],
   };

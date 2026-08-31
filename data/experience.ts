@@ -30,27 +30,19 @@ export const experience: ExperienceItem[] = [
     tags: ["AWS", "EC2", "S3", "IAM", "VPC", "CloudFront"],
   },
   {
-    id: "data-engineering",
-    title: "Data Engineering",
+    id: "full-stack",
+    title: "Full Stack",
     kind: "practice",
     description:
-      "Processing and analysing structured data, from cleaning and transformation through to visualisation and query-driven insight.",
-    tags: ["Python", "SQL", "Pandas", "BigQuery", "Data Processing"],
-  },
-  {
-    id: "machine-learning",
-    title: "Machine Learning",
-    kind: "practice",
-    description:
-      "Applied ML on structured features: preparation, classification, evaluation, and careful interpretation of model output.",
-    tags: ["Scikit-learn", "Feature Engineering", "Classification"],
+      "Building complete applications across frontend and backend — interfaces, APIs, and databases that work as one system.",
+    tags: ["Next.js", "React", "TypeScript", "Python", "Postgres", "REST APIs"],
   },
   {
     id: "technical-projects",
     title: "Technical Projects",
     kind: "practice",
     description:
-      "Independent and academic projects spanning research ML, cloud/data concepts, automation, and web product ideas. See Featured Projects.",
-    tags: ["Projects", "Python", "AWS", "Next.js"],
+      "Independent and academic projects spanning software, cloud, and web product ideas. See Featured Projects.",
+    tags: ["Projects", "Python", "AWS", "Next.js", "Postgres"],
   },
 ];

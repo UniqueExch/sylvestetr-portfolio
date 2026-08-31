@@ -21,7 +21,7 @@ export function Projects() {
       id="projects"
       eyebrow="Work"
       title="Featured Projects"
-      description="Selected work and clearly marked concepts. Links and extra detail live in data/projects.ts."
+      description="Systems I have designed and built end to end — full-stack products, cloud-backed services and Python tooling. Each project shows the problem, the architecture and the stack behind it."
     >
       <div className="mb-8 flex flex-wrap gap-2">
         {projectFilters.map((item) => (
